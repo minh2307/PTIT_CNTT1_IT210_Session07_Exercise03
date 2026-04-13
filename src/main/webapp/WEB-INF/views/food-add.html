@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm món ăn mới</title>
+    <style>
+        .error { color: red; }
+        .success { color: green; }
+        table, th, td {
+            border: 1px solid #333;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+<h2>Thêm món ăn mới</h2>
+
+<p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+<form th:action="@{/foods/add}" th:object="${food}" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Tên món ăn:</label>
+        <input type="text" th:field="*{name}">
+        <span class="error" th:if="${nameError}" th:text="${nameError}"></span>
+    </div>
+    <br>
+
+    <div>
+        <label>Danh mục:</label>
+        <select th:field="*{category}">
+            <option value="">-- Chọn danh mục --</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+        </select>
+    </div>
+    <br>
+
+    <div>
+        <label>Giá tiền:</label>
+        <input type="number" step="0.01" th:field="*{price}">
+        <span class="error" th:if="${priceError}" th:text="${priceError}"></span>
+    </div>
+    <br>
+
+    <div>
+        <label>Mô tả:</label>
+        <textarea th:field="*{description}"></textarea>
+    </div>
+    <br>
+
+    <div>
+        <label>Hình ảnh:</label>
+        <input type="file" name="image" accept="image/*">
+        <span class="error" th:if="${imageError}" th:text="${imageError}"></span>
+    </div>
+    <br>
+
+    <button type="submit">Thêm món</button>
+</form>
+
+<hr>
+
+<h3>Danh sách món đã thêm</h3>
+<table th:if="${foodList != null and !#lists.isEmpty(foodList)}">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên món</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Mô tả</th>
+        <th>Ảnh</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="f : ${foodList}">
+        <td th:text="${f.id}"></td>
+        <td th:text="${f.name}"></td>
+        <td th:text="${f.category}"></td>
+        <td th:text="${f.price}"></td>
+        <td th:text="${f.description}"></td>
+        <td th:text="${f.imageName}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
